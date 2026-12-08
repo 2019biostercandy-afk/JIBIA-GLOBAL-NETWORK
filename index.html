@@ -1,128 +1,66 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JIBIA GLOBAL NETWORK - Digital services, airtime conversion and VTU.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JIBIA GLOBAL NETWORK — digital services, VTU, airtime conversion and more.">
 <title>JIBIA GLOBAL NETWORK</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#050b1b;color:#f5f8ff;line-height:1.6}
-.wrap{width:92%;max-width:1100px;margin:auto}
-header{background:#081329;border-bottom:1px solid #24365d;padding:18px 0}
-nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:bold;color:white}
-.logo span{color:#27d8f2}
-.links{display:flex;gap:18px;flex-wrap:wrap}
-a{color:inherit;text-decoration:none}
-.links a{color:#bdc9df;font-size:14px}
-.links a:hover{color:#27d8f2}
-.hero{padding:75px 0;background:radial-gradient(circle at 85% 20%,#17366d,transparent 40%)}
-.tag{color:#27d8f2;font-weight:bold;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.12;margin:16px 0}
-.glow{background:linear-gradient(90deg,#fff,#8db5ff,#27d8f2);background-clip:text;color:transparent}
-.hero p{color:#b7c5df;max-width:620px;font-size:17px}
-.btn{display:inline-block;background:linear-gradient(110deg,#315cff,#087fce);padding:12px 20px;border-radius:9px;font-weight:bold;margin:20px 10px 0 0}
-.btn2{background:transparent;border:1px solid #5472a7}
-section{padding:48px 0}
-.heading small{color:#27d8f2;font-weight:bold;letter-spacing:2px}
-.heading h2{font-size:32px;margin:5px 0}
-.heading p{color:#aab8d3;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#13264a,#0b1730);border:1px solid #263e69;border-radius:15px;padding:22px}
-.card h3{color:#eaf5ff;margin-bottom:8px}
-.card p{color:#aab8d3;font-size:14px}
-.symbol{font-size:25px;color:#27d8f2;margin-bottom:8px}
-.contact{background:#101f3e;border:1px solid #31517e;border-radius:17px;padding:28px}
-footer{border-top:1px solid #24365d;padding:25px 0;color:#aab8d3;font-size:13px}
-@media(max-width:600px){.links{width:100%;gap:12px}.hero{padding:55px 0}h1{font-size:42px}}
+:root{--bg:#050b1b;--panel:#0e1b35;--line:#263e69;--blue:#315cff;--cyan:#27d8f2;--muted:#aab8d3;--white:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{background:#081329;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.logo{font-weight:800;font-size:19px}.logo span,.cyan{color:var(--cyan)}.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.links a{font-size:14px;color:#bdc9df}
+.hero{padding:72px 0;background:radial-gradient(circle at 85% 20%,#17366d,transparent 42%)}.tag{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(38px,7vw,64px);line-height:1.12;margin:14px 0}.glow{background:linear-gradient(90deg,#fff,#8db5ff,var(--cyan));background-clip:text;color:transparent}.hero p{color:#b7c5df;max-width:650px;font-size:17px}
+.btn,button{display:inline-block;border:0;cursor:pointer;background:linear-gradient(110deg,#315cff,#087fce);color:white;padding:12px 19px;border-radius:9px;font-weight:bold;font-size:14px}.btn2{background:transparent;border:1px solid #5472a7}.btn.small{padding:8px 12px}
+section{padding:46px 0}.heading small{color:var(--cyan);font-weight:bold;letter-spacing:2px}.heading h2{font-size:30px;margin:4px 0}.heading p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card,.panel{background:linear-gradient(145deg,#13264a,#0b1730);border:1px solid var(--line);border-radius:15px;padding:21px}.card h3{margin:6px 0;color:#eaf5ff}.card p{color:var(--muted);font-size:14px}.symbol{font-size:25px;color:var(--cyan)}
+.autharea{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;color:#c6d5ef;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #38527e;border-radius:8px;background:#071329;color:white;font-size:15px}.field input:focus{outline:2px solid #27d8f2}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{background:#1a2c50}.tabs button.active{background:linear-gradient(110deg,#315cff,#087fce)}.hidden{display:none!important}.notice{padding:10px 12px;border-radius:8px;background:#14294a;color:#dceaff;margin:12px 0;font-size:14px}.notice.error{background:#49202b;color:#ffdce3}.notice.success{background:#123b35;color:#c9fff0}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}.metric{background:#071329;border:1px solid var(--line);border-radius:12px;padding:16px}.metric strong{display:block;font-size:24px;color:var(--cyan)}.metric small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+@media(max-width:600px){.links{gap:10px}.hero{padding:50px 0}nav{padding:12px 0}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<nav>
-<div class="logo">JIBIA <span>GLOBAL NETWORK</span></div>
-<div class="links">
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
-</div>
-</header>
-
+<header><div class="wrap"><nav><a class="logo" href="#home">JIBIA <span>GLOBAL NETWORK</span></a><div class="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#account">My Account</a><a href="#contact">Contact</a></div></nav></div></header>
 <main>
-<div class="hero" id="home">
-<div class="wrap">
-<div class="tag">YOUR TRUSTED DIGITAL PARTNER</div>
-<h1>Digital Services.<br><span class="glow">Made Simple.</span></h1>
-<p>Welcome to JIBIA GLOBAL NETWORK. Your trusted destination for airtime conversion, data sales, VTU, bill payments and convenient digital services.</p>
-<a class="btn" href="#services">Explore Services</a>
-<a class="btn btn2" href="https://wa.me/2347047673048">Contact Us</a>
-</div>
-</div>
-
-<section id="services">
-<div class="wrap">
-<div class="heading">
-<small>WHAT WE OFFER</small>
-<h2>Our Digital Services</h2>
-<p>Explore our services and contact our team for assistance.</p>
-</div>
-<div class="grid">
-<div class="card"><div class="symbol">↔</div><h3>Airtime to Naira</h3><p>Convert eligible airtime credit to cash through our service.</p></div>
-<div class="card"><div class="symbol">▤</div><h3>Data & Airtime</h3><p>Data bundle purchases and airtime recharge services.</p></div>
-<div class="card"><div class="symbol">◉</div><h3>E-Sims</h3><p>Enquiries and assistance for electronic SIM services.</p></div>
+<div class="hero" id="home"><div class="wrap"><div class="tag">YOUR TRUSTED DIGITAL PARTNER</div><h1>Digital Services.<br><span class="glow">Made Simple.</span></h1><p>Welcome to JIBIA GLOBAL NETWORK — your destination for data, airtime, airtime conversion, eSIM, bill payments and convenient digital services.</p><a class="btn" href="#services">Explore Services</a> <a class="btn btn2" href="#account">Create Account / Login</a></div></div>
+<section id="services"><div class="wrap"><div class="heading"><small>WHAT WE OFFER</small><h2>Our Digital Services</h2><p>Choose a service and contact our team for assistance.</p></div><div class="grid">
+<div class="card"><div class="symbol">↔</div><h3>Airtime to Naira</h3><p>Enquiries about converting eligible airtime credit to cash.</p></div>
+<div class="card"><div class="symbol">▤</div><h3>Data & Airtime</h3><p>Data bundle purchases and airtime recharge enquiries.</p></div>
+<div class="card"><div class="symbol">◉</div><h3>E-Sims</h3><p>Electronic SIM services and assistance.</p></div>
 <div class="card"><div class="symbol">▣</div><h3>Credit & VTU</h3><p>Virtual top-up and credit-related services.</p></div>
-<div class="card"><div class="symbol">▤</div><h3>Cable & TV</h3><p>Assistance with supported television subscriptions.</p></div>
-<div class="card"><div class="symbol">✓</div><h3>NIN Modifications</h3><p>Enquiries and assistance for NIN modification services.</p></div>
-<div class="card"><div class="symbol">✓</div><h3>BVN Services</h3><p>Information and assistance for BVN-related services.</p></div>
-<div class="card"><div class="symbol">✎</div><h3>WAEC E-Pins</h3><p>Enquire about WAEC electronic examination PINs.</p></div>
-<div class="card"><div class="symbol">✎</div><h3>NECO E-Pins</h3><p>Enquire about NECO electronic examination PINs.</p></div>
+<div class="card"><div class="symbol">▤</div><h3>Cable & TV</h3><p>Supported television subscription enquiries.</p></div>
+<div class="card"><div class="symbol">✓</div><h3>NIN Modifications</h3><p>Information and assistance for NIN modification requests.</p></div>
+<div class="card"><div class="symbol">✓</div><h3>BVN Services</h3><p>Information and assistance for BVN-related requests.</p></div>
+<div class="card"><div class="symbol">✎</div><h3>WAEC E-Pins</h3><p>WAEC electronic examination PIN enquiries.</p></div>
+<div class="card"><div class="symbol">✎</div><h3>NECO E-Pins</h3><p>NECO electronic examination PIN enquiries.</p></div>
 <div class="card"><div class="symbol">▧</div><h3>Online Registration</h3><p>Support with selected online registration services.</p></div>
 <div class="card"><div class="symbol">✦</div><h3>E-Marketing</h3><p>Digital promotion and marketing support.</p></div>
-<div class="card"><div class="symbol">₦</div><h3>Credit Converting</h3><p>Contact us for information about credit conversion.</p></div>
+<div class="card"><div class="symbol">₦</div><h3>Credit Converting</h3><p>Contact our team for credit conversion information.</p></div>
+</div></div></section>
+<section id="account"><div class="wrap"><div class="heading"><small>MEMBER AREA</small><h2>Sign Up or Login</h2><p>Create your account to access your member area and wallet information.</p></div>
+<div id="authPanel" class="autharea">
+<div class="panel"><div class="tabs"><button type="button" id="signupTab" class="active">Sign Up</button><button type="button" id="loginTab">Login</button></div>
+<form id="signupForm"><label class="field"><span>Full name</span><input id="fullName" autocomplete="name" required minlength="2"></label><label class="field"><span>Phone number</span><input id="phone" autocomplete="tel" required></label><label class="field"><span>Email address</span><input id="signupEmail" type="email" autocomplete="email" required></label><label class="field"><span>Password (at least 8 characters)</span><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Create Account</button></form>
+<form id="loginForm" class="hidden"><label class="field"><span>Email address</span><input id="loginEmail" type="email" autocomplete="email" required></label><label class="field"><span>Password</span><input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Login</button></form><div id="authMessage" aria-live="polite"></div></div>
+<div class="panel"><h3>Why create an account?</h3><p class="muted">Your account gives you a personal member area. Your wallet balance and transaction history are private to your account.</p><p class="muted">For service enquiries, contact our support team on WhatsApp.</p><a class="btn" href="https://wa.me/2347047673048">WhatsApp Support</a><p class="muted" style="font-size:12px;margin-top:15px">Never share your password or one-time verification code with anyone.</p></div>
 </div>
-</div>
-</section>
-
-<section id="about">
-<div class="wrap">
-<div class="heading">
-<small>ABOUT OUR COMPANY</small>
-<h2>JIBIA GLOBAL NETWORK</h2>
-<p>We aim to make digital services easier to access through convenient service information and customer support.</p>
-</div>
-<div class="card">
-<h3>Our Commitment</h3>
-<p>Professional service, clear communication and customer support for your digital needs.</p>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="wrap">
-<div class="contact">
-<div class="heading">
-<small>GET IN TOUCH</small>
-<h2>Contact Our Team</h2>
-<p>We are ready to receive your enquiries.</p>
-</div>
-<p><strong>Phone:</strong> 07047673048</p>
-<a class="btn" href="https://wa.me/2347047673048">Chat on WhatsApp</a>
-</div>
-</div>
-</section>
-</main>
-
-<footer>
-<div class="wrap">
-<p>© 2026 JIBIA GLOBAL NETWORK. All Rights Reserved.</p>
-</div>
-</footer>
-</body>
-</html>
+<div id="memberPanel" class="panel hidden"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><div class="tag">MEMBER DASHBOARD</div><h2>Welcome, <span id="memberName">Member</span></h2><p class="muted" id="memberEmail"></p></div><button id="logoutButton" class="btn2">Logout</button></div><div class="dashboard-grid"><div class="metric"><small>Wallet Balance</small><strong id="walletBalance">₦0.00</strong><small>NGN</small></div><div class="metric"><small>Account status</small><strong style="font-size:19px">Active</strong><small>Signed in</small></div></div><h3>Recent Wallet Transactions</h3><div id="transactions" class="muted">No transactions to show yet.</div><div id="memberMessage" class="notice">Your account is ready. Wallet top-up and service transactions will be enabled after payment and service-provider integrations are configured.</div></div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="panel"><div class="heading"><small>GET IN TOUCH</small><h2>Contact Our Team</h2><p>We are ready to receive your enquiries.</p></div><p><strong>Phone:</strong> 07047673048</p><a class="btn" href="https://wa.me/2347047673048">Chat on WhatsApp</a></div></div></section>
+</main><footer><div class="wrap">© 2026 JIBIA GLOBAL NETWORK. All Rights Reserved.</div></footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient('https://rduhvjsyksgxowqzywtu.supabase.co','sb_publishable_E3SjjIQjQ9bFLui1PEi8RA_t-dvAlXd');
+const $ = id => document.getElementById(id);
+const authPanel=$('authPanel'), memberPanel=$('memberPanel'), msg=$('authMessage');
+function message(text,type='notice'){msg.className='notice '+type;msg.textContent=text}
+function tab(which){$('signupForm').classList.toggle('hidden',which!=='signup');$('loginForm').classList.toggle('hidden',which!=='login');$('signupTab').classList.toggle('active',which==='signup');$('loginTab').classList.toggle('active',which==='login');msg.textContent='';msg.className=''}
+$('signupTab').addEventListener('click',()=>tab('signup'));$('loginTab').addEventListener('click',()=>tab('login'));
+$('signupForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;button.textContent='Creating...';const {data,error}=await supabase.auth.signUp({email:$('signupEmail').value.trim(),password:$('signupPassword').value,user_metadata:{full_name:$('fullName').value.trim(),phone:$('phone').value.trim()}});button.disabled=false;button.textContent='Create Account';if(error){message(error.message,'error');return}if(data.session){message('Account created successfully.','success');await showSession(data.session)}else{message('Registration received. Please check your email for the confirmation link, then return here and log in.','success');tab('login')}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;button.textContent='Logging in...';const {data,error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});button.disabled=false;button.textContent='Login';if(error){message(error.message,'error');return}await showSession(data.session)});
+$('logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();memberPanel.classList.add('hidden');authPanel.classList.remove('hidden');tab('login')});
+async function showSession(session){if(!session)return;authPanel.classList.add('hidden');memberPanel.classList.remove('hidden');$('memberEmail').textContent=session.user.email||'';$('memberName').textContent=session.user.user_metadata?.full_name||'Member';$('walletBalance').textContent='₦0.00';$('transactions').textContent='Loading...';const [{data:profile},{data:wallet,error:walletError},{data:tx}] = await Promise.all([supabase.from('profiles').select('full_name,phone').eq('id',session.user.id).maybeSingle(),supabase.from('wallets').select('balance,currency').eq('user_id',session.user.id).maybeSingle(),supabase.from('wallet_transactions').select('amount,transaction_type,status,description,created_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(5)]);if(profile?.full_name)$('memberName').textContent=profile.full_name;if(wallet&&!walletError)$('walletBalance').textContent=new Intl.NumberFormat('en-NG',{style:'currency',currency:wallet.currency||'NGN'}).format(Number(wallet.balance||0));if(tx?.length){$('transactions').innerHTML=tx.map(t=>'<div class="notice">'+String(t.description||t.transaction_type)+' — '+new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(Number(t.amount))+' ('+String(t.status)+')</div>').join('')}else{$('transactions').textContent='No transactions to show yet.'}}
+supabase.auth.onAuthStateChange((_event,session)=>{if(session)showSession(session)});
+const {data:{session}}=await supabase.auth.getSession();if(session)await showSession(session);
+</script>
+</body></html>
