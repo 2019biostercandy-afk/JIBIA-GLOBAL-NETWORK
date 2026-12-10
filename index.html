@@ -29,8 +29,8 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <main>
 <div class="hero" id="home"><div class="wrap"><div class="action-frame"><a class="action-tile" href="#account"><span class="action-symbol">▦</span><strong>Dashboard</strong></a><a class="action-tile" href="#services"><span class="action-symbol">◈</span><strong>Explore Services</strong></a><div class="balance-under-actions">WALLET BALANCE: <strong id="topWalletBalance">₦0.00</strong></div></div></div></div>
 <section id="services"><div class="wrap"><div class="heading"><small>WHAT WE OFFER</small><h2>Our Digital Services</h2><p>Choose a service and contact our team for assistance.</p></div><div class="grid">
-<a class="card service-card" href="https://wa.me/2347047673048?text=Hello%20JIBIA%20GLOBAL%20NETWORK%2C%20I%20want%20to%20enquire%20about%20Data." target="_blank" rel="noopener"><span class="service-icon">↗</span><h3>Data</h3><p>Data bundle purchases and enquiries</p><span class="service-action">Order / Enquire →</span></a>
-<a class="card service-card" href="#special-airtime" target="_blank" rel="noopener"><span class="service-icon">▤</span><h3>Airtime</h3><p>Airtime recharge enquiries</p><span class="service-action">Order / Enquire →</span></a>
+<a class="card service-card" href="#buy-services"><span class="service-icon">↗</span><h3>Data</h3><p>Buy data bundles inside this website</p><span class="service-action">Buy Data →</span></a>
+<a class="card service-card" href="#buy-services"><span class="service-icon">▤</span><h3>Airtime</h3><p>Recharge any supported network</p><span class="service-action">Buy Airtime →</span></a>
 <a class="card service-card" href="#esim-networks" target="_blank" rel="noopener"><span class="service-icon">◉</span><h3>E-Sims</h3><p>Electronic SIM services</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="https://wa.me/2347047673048?text=Hello%20JIBIA%20GLOBAL%20NETWORK%2C%20I%20want%20to%20enquire%20about%20Credit." target="_blank" rel="noopener"><span class="service-icon">₦</span><h3>Credit</h3><p>Credit and VTU services</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="https://wa.me/2347047673048?text=Hello%20JIBIA%20GLOBAL%20NETWORK%2C%20I%20want%20to%20enquire%20about%20Cable." target="_blank" rel="noopener"><span class="service-icon">▣</span><h3>Cable</h3><p>Cable TV subscriptions</p><span class="service-action">Order / Enquire →</span></a>
@@ -67,6 +67,26 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
   </div>
 </div>
 </div></section>
+
+<section id="buy-services"><div class="wrap"><div class="heading"><small>INSTANT VTU PURCHASE</small><h2>Buy Data or Airtime</h2><p>Choose a service, enter the recipient's number and confirm your order. Please log in and fund your wallet first.</p></div>
+<div class="panel">
+<div class="tabs"><button type="button" id="buyDataTab" class="active">Buy Data</button><button type="button" id="buyAirtimeTab">Buy Airtime</button></div>
+<form id="dataPurchaseForm">
+<label class="field"><span>Network</span><select id="dataNetwork" required><option value="">Choose network</option><option value="1">MTN</option><option value="2">Airtel</option><option value="3">Glo</option><option value="4">9mobile</option></select></label>
+<label class="field"><span>Recipient phone number</span><input id="dataPhone" inputmode="numeric" maxlength="11" pattern="0[0-9]{10}" placeholder="08012345678" required></label>
+<label class="field"><span>Data plan</span><select id="dataPlan" required disabled><option value="">Choose a network first</option></select></label>
+<div id="dataPlanInfo" class="notice">Available plans will appear after you choose a network.</div>
+<button id="dataBuyButton" type="submit">Buy Data</button>
+</form>
+<form id="airtimePurchaseForm" class="hidden">
+<label class="field"><span>Network</span><select id="airtimeNetwork" required><option value="">Choose network</option><option value="1">MTN</option><option value="2">Airtel</option><option value="3">Glo</option><option value="4">9mobile</option></select></label>
+<label class="field"><span>Recipient phone number</span><input id="airtimePhone" inputmode="numeric" maxlength="11" pattern="0[0-9]{10}" placeholder="08012345678" required></label>
+<label class="field"><span>Amount (₦50 – ₦100,000)</span><input id="airtimeAmount" type="number" min="50" max="100000" step="1" inputmode="numeric" placeholder="500" required></label>
+<button id="airtimeBuyButton" type="submit">Buy Airtime</button>
+</form>
+<div id="purchaseMessage" aria-live="polite"></div>
+<p class="muted" style="font-size:12px">Orders are processed through Webplug. Do not submit the same order again if the status says pending. Your wallet balance is checked before purchase.</p>
+</div></div></section>
 <section id="account"><div class="wrap"><div class="heading"><small>MEMBER AREA</small><h2>Sign Up or Login</h2><p>Create your account to access your member area and wallet information.</p></div>
 <div id="authPanel" class="autharea">
 <div class="panel"><div class="tabs"><button type="button" id="signupTab" class="active">Sign Up</button><button type="button" id="loginTab">Login</button></div>
@@ -172,6 +192,66 @@ $('walletFundingForm').addEventListener('submit',async e=>{
 $('topFundWallet').addEventListener('click',e=>{
   if(!memberPanel.classList.contains('hidden')){e.preventDefault();$('fundWalletPanel').scrollIntoView({behavior:'smooth',block:'center'})}
 });
+
+const purchaseNote=$('purchaseMessage');
+let currentPlans=[];
+function purchaseMessage(text,type='notice'){purchaseNote.className='notice '+type;purchaseNote.textContent=text}
+function setPurchaseTab(which){
+  $('dataPurchaseForm').classList.toggle('hidden',which!=='data');
+  $('airtimePurchaseForm').classList.toggle('hidden',which!=='airtime');
+  $('buyDataTab').classList.toggle('active',which==='data');
+  $('buyAirtimeTab').classList.toggle('active',which==='airtime');
+  purchaseNote.textContent='';purchaseNote.className='';
+}
+$('buyDataTab').addEventListener('click',()=>setPurchaseTab('data'));
+$('buyAirtimeTab').addEventListener('click',()=>setPurchaseTab('airtime'));
+$('dataNetwork').addEventListener('change',async()=>{
+  const network=$('dataNetwork').value,select=$('dataPlan'),info=$('dataPlanInfo');
+  select.innerHTML='<option value="">Loading plans...</option>';select.disabled=true;info.textContent='Loading live plans...';
+  if(!network){select.innerHTML='<option value="">Choose a network first</option>';info.textContent='Available plans will appear after you choose a network.';return}
+  try{
+    const {data,error}=await supabase.functions.invoke('vtu-catalog',{method:'GET'});
+    if(error)throw error;
+    currentPlans=Array.isArray(data?.plans)?data.plans:[];
+    const plans=currentPlans.filter(p=>Number(p.networkId)===Number(network));
+    if(!plans.length){select.innerHTML='<option value="">No plans available for this network</option>';info.textContent='No data plans were returned for this network. Please try again later.';return}
+    select.innerHTML='<option value="">Choose data plan</option>'+plans.map((p,i)=>'<option value="'+escapeHtml(p.planId)+'">'+escapeHtml(p.name)+' — ₦'+Number(p.amount).toLocaleString('en-NG')+(p.validity?' · '+escapeHtml(p.validity):'')+'</option>').join('');
+    select.disabled=false;info.textContent=plans.length+' live plans available. Choose the bundle you want.';
+  }catch(err){select.innerHTML='<option value="">Could not load plans</option>';info.textContent=err.message||'Unable to load plans. Please retry.'}
+});
+$('dataPlan').addEventListener('change',()=>{
+ const p=currentPlans.find(x=>String(x.planId)===$('dataPlan').value);
+ $('dataPlanInfo').textContent=p?'Selected: '+p.name+' · Price: ₦'+Number(p.amount).toLocaleString('en-NG')+(p.validity?' · Validity: '+p.validity:''):'Choose a data plan to see its price.';
+});
+async function submitVtu(service){
+ const isData=service==='data',button=$(isData?'dataBuyButton':'airtimeBuyButton');
+ const network=Number($(isData?'dataNetwork':'airtimeNetwork').value);
+ const phone=$(isData?'dataPhone':'airtimePhone').value.trim();
+ const selectedPlan=isData?currentPlans.find(p=>String(p.planId)===$('dataPlan').value):null;
+ const amount=isData?Number(selectedPlan?.amount):Number($('airtimeAmount').value);
+ if(![1,2,3,4].includes(network)){purchaseMessage('Please choose a network.','error');return}
+ if(!/^0[0-9]{10}$/.test(phone)){purchaseMessage('Enter a valid 11-digit Nigerian phone number.','error');return}
+ if(isData&&!selectedPlan){purchaseMessage('Please choose an available data plan.','error');return}
+ if(!Number.isInteger(amount)||amount<50||amount>100000){purchaseMessage('Enter a valid amount.','error');return}
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError||!session){purchaseMessage('Please log in before making a purchase.','error');$('account').scrollIntoView({behavior:'smooth'});return}
+ button.disabled=true;button.textContent='Processing...';purchaseMessage('Checking your wallet and sending your order. Please wait...');
+ try{
+   const body={service,phoneNumber:phone,networkid:network,amount};
+   if(isData)body.planId=selectedPlan.planId;
+   const {data,error}=await supabase.functions.invoke('vtu-purchase',{body});
+   if(error)throw error;
+   if(data?.status==='successful'){purchaseMessage('Purchase successful! Reference: '+data.reference,'success')}
+   else if(data?.status==='pending'){purchaseMessage((data.message||'Your order is pending.')+' Reference: '+data.reference,'notice')}
+   else if(data?.status==='failed'){purchaseMessage(data.error||'Purchase failed. If funds were deducted, check your transaction history.','error')}
+   else{purchaseMessage(data?.error||'Purchase could not be completed.','error')}
+   await showSession(session);
+ }catch(err){purchaseMessage(err.message||'Purchase request failed. Please check your transaction history before trying again.','error')}
+ finally{button.disabled=false;button.textContent=isData?'Buy Data':'Buy Airtime'}
+}
+$('dataPurchaseForm').addEventListener('submit',e=>{e.preventDefault();submitVtu('data')});
+$('airtimePurchaseForm').addEventListener('submit',e=>{e.preventDefault();submitVtu('airtime')});
+
 async function handlePaymentReturn(){
   const params=new URLSearchParams(window.location.search);
   if(params.get('payment')!=='success'||!params.get('reference'))return;
