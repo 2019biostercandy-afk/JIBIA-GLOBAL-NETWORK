@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="panel" style="margin-top:18px" id="special-airtime">
   <div class="tag">SPECIAL AIRTIME</div>
   <h3>Smile Voice, Alpha Caller, Kirani &amp; Ratel Airtime</h3>
-  <p class="muted">Choose Smile, Alpha, Kirani or Ratel to open its order form inside this website.</p>
+  <p class="muted">Choose Smile, Alpha, Kirani or Ratel to open its order form inside this website. The Smile option uses Webplug's listed Smile plan bundles.</p>
   <div class="grid">
     <a class="card service-card" href="#buy-services" data-buy-service="smile"><span class="service-icon">₦</span><h3>Smile Airtime</h3></a>
     <a class="card service-card" href="#buy-services" data-buy-service="alpha"><span class="service-icon">₦</span><h3>Alpha Airtime</h3></a>
@@ -190,13 +190,13 @@ function configurePurchaseForm(){
  const value=$('purchaseService').value, isRequest=value.startsWith('request:'), service=isRequest?value.slice(8):value;
  const network=['data','airtime'].includes(service), plans=['data','smile','alpha'].includes(service), amount=['airtime','ratel'].includes(service), minutes=service==='kirani';
  setFieldVisible('purchaseNetworkWrap',network);setFieldVisible('purchasePhoneWrap',true);setFieldVisible('purchasePlanWrap',plans);setFieldVisible('purchaseAmountWrap',amount);setFieldVisible('purchaseMinutesWrap',minutes);setFieldVisible('purchaseOtherWrap',isRequest);setFieldVisible('purchaseNoteWrap',isRequest);
- $('purchasePhone').required=!isRequest;$('purchasePhone').pattern=service==='ratel'?'020[0-9]{8}':(isRequest?'':'0[0-9]{10}');$('purchasePhone').placeholder=service==='ratel'?'02012345678':'08012345678';$('purchasePhone').maxLength=11;
+ $('purchasePhone').required=!isRequest;$('purchaseOtherDetails').required=isRequest;$('purchasePhone').pattern=service==='ratel'?'020[0-9]{8}':(isRequest?'':'0[0-9]{10}');$('purchasePhone').placeholder=service==='ratel'?'02012345678':'08012345678';$('purchasePhone').maxLength=11;
  $('purchaseAmount').required=amount;$('purchaseMinutes').required=minutes;$('purchasePlan').required=plans;$('purchaseNetwork').required=network;
  if(network){const options=service==='data'?dataNetworks:airtimeNetworks;$('purchaseNetwork').innerHTML='<option value="">Choose network</option>'+options.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');}
  $('purchasePlan').innerHTML='<option value="">'+(plans?'Choose a network first':'Choose a plan')+'</option>';$('purchasePlan').disabled=true;currentPlans=[];
  $('purchaseInfo').textContent=isRequest?'This request will be saved to your member dashboard. No wallet charge is made when you submit the request.':service==='smile'?'Choose a Smile plan. Webplug applies a 5% discount to the wallet debit.':service==='kirani'?'Kirani voice minutes cost ₦15 per minute.':service==='ratel'?'Ratel numbers must start with 020.': 'Choose the required details. Your wallet will be checked before the order is sent.';
  $('purchaseSubmitButton').textContent=isRequest?'Submit Service Request':service==='data'?'Buy Data':service==='airtime'?'Buy Airtime':service==='smile'?'Buy Smile Plan':service==='alpha'?'Buy Alpha Plan':service==='kirani'?'Buy Kirani Minutes':'Buy Ratel Credit';
- purchaseNotice('');
+
 }
 async function loadPurchasePlans(){
  const service=$('purchaseService').value,networkid=service==='data'?Number($('purchaseNetwork').value):undefined;
@@ -211,15 +211,15 @@ async function loadPurchasePlans(){
   $('purchasePlan').disabled=false;$('purchaseInfo').textContent=currentPlans.length+' live plans available.';
  }catch(e){$('purchasePlan').innerHTML='<option value="">Plans unavailable</option>';$('purchaseInfo').textContent=e.message||'Could not load plans. Please try again.';purchaseNotice(e.message||'Could not load plans.','error')}
 }
-$('purchaseService').addEventListener('change',configurePurchaseForm);
+$('purchaseService').addEventListener('change',()=>{configurePurchaseForm();purchaseNotice('');if(['smile','alpha'].includes($('purchaseService').value))loadPurchasePlans()});
 $('purchaseNetwork').addEventListener('change',()=>{if($('purchaseService').value==='data')loadPurchasePlans()});
 $('purchasePlan').addEventListener('change',()=>{
  const p=currentPlans.find(x=>String(x.planId)===$('purchasePlan').value);if(!p)return;
  const payable=$('purchaseService').value==='smile'?Math.round(Number(p.amount)*0.95*100)/100:Number(p.amount);
  $('purchaseInfo').textContent='Selected: '+p.name+' · Plan price ₦'+Number(p.amount).toLocaleString('en-NG')+($('purchaseService').value==='smile'?' · Wallet debit after 5% discount: ₦'+payable.toLocaleString('en-NG'):'')+(p.validity?' · Validity: '+p.validity:'');
 });
-document.querySelectorAll('[data-buy-service]').forEach(card=>card.addEventListener('click',()=>{$('purchaseService').value=card.dataset.buyService;configurePurchaseForm();if(['data','smile','alpha'].includes(card.dataset.buyService)){if(card.dataset.buyService==='data')$('purchaseNetwork').value='';else loadPurchasePlans()}}));
-document.querySelectorAll('[data-request-service]').forEach(card=>card.addEventListener('click',()=>{$('purchaseService').value='request:'+card.dataset.requestService;configurePurchaseForm();if(card.dataset.requestBrand)$('purchaseOtherDetails').value='I want '+card.dataset.requestBrand+' E-Sim.'}));
+document.querySelectorAll('[data-buy-service]').forEach(card=>card.addEventListener('click',()=>{$('purchaseService').value=card.dataset.buyService;configurePurchaseForm();purchaseNotice('');if(['data','smile','alpha'].includes(card.dataset.buyService)){if(card.dataset.buyService==='data')$('purchaseNetwork').value='';else loadPurchasePlans()}}));
+document.querySelectorAll('[data-request-service]').forEach(card=>card.addEventListener('click',()=>{$('purchaseService').value='request:'+card.dataset.requestService;configurePurchaseForm();purchaseNotice('');if(card.dataset.requestBrand)$('purchaseOtherDetails').value='I want '+card.dataset.requestBrand+' E-Sim.'}));
 $('unifiedPurchaseForm').addEventListener('submit',async e=>{
  e.preventDefault();const value=$('purchaseService').value,isRequest=value.startsWith('request:'),service=isRequest?value.slice(8):value;
  const phone=$('purchasePhone').value.trim(),button=$('purchaseSubmitButton');
