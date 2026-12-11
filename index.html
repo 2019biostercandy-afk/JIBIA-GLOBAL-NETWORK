@@ -231,9 +231,9 @@ $('unifiedPurchaseForm').addEventListener('submit',async e=>{
  if(isRequest&&service==='E-Marketing'){
   const customerName=$('marketingCustomerName').value.trim(),address=$('marketingDeliveryAddress').value.trim(),product=$('purchaseOtherDetails').value.trim(),note=$('purchaseNote').value.trim();
   if(!customerName||!/^0[0-9]{10}$/.test(phone)||!address||!product){purchaseNotice('Please enter your full name, valid 11-digit phone number, product and complete Nigerian delivery address.','error');return}
-  const message='JIBIA GLOBAL NETWORK — E-MARKETING ORDER%0A%0ACustomer: '+customerName+'%0APhone: '+phone+'%0AProduct: '+product+'%0ADelivery address: '+address+'%0ANote: '+(note||'None')+'%0ADelivery: FREE DELIVERY ACROSS NIGERIA%0A%0APlease confirm product photos, original colour, quality, availability and final order details.';
+  const message=['JIBIA GLOBAL NETWORK — E-MARKETING ORDER','','Customer: '+customerName,'Phone: '+phone,'Product: '+product,'Delivery address: '+address,'Note: '+(note||'None'),'Delivery: FREE DELIVERY ACROSS NIGERIA','','Please confirm product photos, original colour, quality, availability and final order details.'].join('\\n');
   const url='https://wa.me/2347047673048?text='+encodeURIComponent(message);
-  window.open(url,'_blank','noopener');purchaseNotice('Your order details are ready. WhatsApp is opening so you can send the request to JIBIA and confirm the product.','success');return;
+  window.location.assign(url);purchaseNotice('Your order details are ready. WhatsApp is opening so you can send the request to JIBIA and confirm the product.','success');return;
  }
  if(sessionError||!session){purchaseNotice('Please log in before continuing.','error');$('account').scrollIntoView({behavior:'smooth'});return}
  if(isRequest){
