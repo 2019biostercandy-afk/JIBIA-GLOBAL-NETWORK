@@ -346,6 +346,7 @@ async function handlePaymentReturn(){
 
 const MARKET_OWNER_ID='7c13118c-49a1-4373-bff7-bc30f0237379';
 let marketProductsCache=[];
+let marketAdminProductsCache=[];
 let marketSelectedProduct=null;
 let marketEditingImages=[];
 function marketNote(text,type='notice'){const n=$('marketAdminMessage');if(n){n.className='notice '+type;n.textContent=text}}
@@ -378,7 +379,7 @@ $('marketOrderForm').addEventListener('submit',e=>{
  const qty=Number($('marketBuyerQuantity').value);if(!Number.isInteger(qty)||qty<1||qty>Number(marketSelectedProduct.stock)){alert('Please enter a quantity available in stock.');return}
  const buyer=$('marketBuyerName').value.trim(),phone=$('marketBuyerPhone').value.trim(),address=$('marketBuyerAddress').value.trim();
  if(!buyer||!/^0[0-9]{10}$/.test(phone)||!address){alert('Enter your full name, valid 11-digit phone number and full delivery address.');return}
- const lines=['JIBIA GLOBAL NETWORK — E-MARKETING ORDER','','Product: '+marketSelectedProduct.name,'Price: '+marketMoney(marketSelectedProduct.price),'Quantity: '+qty,'Estimated product total: '+marketMoney(Number(marketSelectedProduct.price)*qty),'Quality: '+(marketSelectedProduct.quality||'Confirm'),'Original colour: '+( $('marketBuyerVariant').value.trim()||marketSelectedProduct.color||'Confirm available colour'),'Size / Model: '+(marketSelectedProduct.size_model||'Confirm'),'Customer: '+buyer,'Phone: '+phone,'Delivery address: '+address,'Note: '+($('marketBuyerNote').value.trim()||'None'),'Delivery: FREE DELIVERY ACROSS NIGERIA','','Please confirm actual product photos, original colour, quality, availability and delivery arrangements.'].join('\n');
+ const lines=['JIBIA GLOBAL NETWORK — E-MARKETING ORDER','','Product: '+marketSelectedProduct.name,'Price: '+marketMoney(marketSelectedProduct.price),'Quantity: '+qty,'Estimated product total: '+marketMoney(Number(marketSelectedProduct.price)*qty),'Quality: '+(marketSelectedProduct.quality||'Confirm'),'Original colour: '+( $('marketBuyerVariant').value.trim()||marketSelectedProduct.color||'Confirm available colour'),'Size / Model: '+(marketSelectedProduct.size_model||'Confirm'),'Customer: '+buyer,'Phone: '+phone,'Delivery address: '+address,'Note: '+($('marketBuyerNote').value.trim()||'None'),'Product photo: '+((marketSelectedProduct.image_urls||[])[0]||'See the E-Marketing shop'),'Delivery: FREE DELIVERY ACROSS NIGERIA','','Please confirm actual product photos, original colour, quality, availability and delivery arrangements.'].join('\n');
  window.location.assign('https://wa.me/2347047673048?text='+encodeURIComponent(lines));
 });
 function marketResetForm(){
@@ -389,12 +390,12 @@ function marketShowExistingPhotos(){
  $('marketExistingPhotos').innerHTML=marketEditingImages.map(u=>'<img src="'+escapeHtml(u)+'" alt="Existing product photo">').join('');
 }
 function marketEditProduct(id){
- const p=marketProductsCache.find(x=>x.id===id);if(!p)return;
+ const p=marketAdminProductsCache.find(x=>x.id===id);if(!p)return;
  $('marketProductId').value=p.id;$('marketProductName').value=p.name;$('marketProductCategory').value=p.category||'General';$('marketProductPrice').value=p.price;$('marketProductQuality').value=p.quality||'';$('marketProductColor').value=p.color||'';$('marketProductSize').value=p.size_model||'';$('marketProductStock').value=p.stock;$('marketProductDescription').value=p.description||'';marketEditingImages=[...(p.image_urls||[])];marketShowExistingPhotos();$('marketProductSave').textContent='Update Product';$('marketAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function marketDeleteProduct(id){
  if(!confirm('Delete this product from the JIBIA shop?'))return;
- const p=marketProductsCache.find(x=>x.id===id);if(!p)return;
+ const p=marketAdminProductsCache.find(x=>x.id===id);if(!p)return;
  const {error}=await supabase.from('emarket_products').delete().eq('id',id);
  if(error){marketNote(error.message,'error');return}
  const paths=(p.image_urls||[]).map(marketPhotoPath).filter(Boolean);
@@ -404,6 +405,7 @@ async function marketDeleteProduct(id){
 async function loadMarketAdminProducts(){
  const {data,error}=await supabase.from('emarket_products').select('*').order('created_at',{ascending:false});
  if(error){$('marketAdminProducts').textContent=error.message;return}
+ marketAdminProductsCache=data||[];
  $('marketAdminProducts').innerHTML=(data||[]).map(p=>'<div class="market-admin-row">'+((p.image_urls||[])[0]?'<img src="'+escapeHtml(p.image_urls[0])+'" alt="">':'')+'<div class="market-admin-info"><strong>'+escapeHtml(p.name)+'</strong><div class="muted">'+marketMoney(p.price)+' · Stock: '+p.stock+'</div></div><button type="button" data-market-edit="'+p.id+'">Edit</button><button type="button" class="btn2" data-market-delete="'+p.id+'">Delete</button></div>').join('')||'<p class="muted">No products added yet.</p>';
  $('marketAdminProducts').querySelectorAll('[data-market-edit]').forEach(b=>b.addEventListener('click',()=>marketEditProduct(b.dataset.marketEdit)));
  $('marketAdminProducts').querySelectorAll('[data-market-delete]').forEach(b=>b.addEventListener('click',()=>marketDeleteProduct(b.dataset.marketDelete)));
@@ -437,7 +439,7 @@ async function initMarket(){
 }
 await initMarket();
 
-supabase.auth.onAuthStateChange((_event,session)=>{if(session)showSession(session)});
+supabase.auth.onAuthStateChange((_event,session)=>{if(session){showSession(session);if(session.user.id===MARKET_OWNER_ID){$('marketAdminPanel').classList.remove('hidden');loadMarketAdminProducts()}else{$('marketAdminPanel').classList.add('hidden')}}else{$('marketAdminPanel').classList.add('hidden')}});
 const {data:{session}}=await supabase.auth.getSession();if(session)await showSession(session);
 </script>
 </body></html>
