@@ -21,6 +21,27 @@ section{padding:25px 0 46px}#services{padding-top:14px}#services .heading{margin
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{background:#1a2c50}.tabs button.active{background:linear-gradient(110deg,#315cff,#087fce)}.hidden{display:none!important}.notice{padding:10px 12px;border-radius:8px;background:#14294a;color:#dceaff;margin:12px 0;font-size:14px}.notice.error{background:#49202b;color:#ffdce3}.notice.success{background:#123b35;color:#c9fff0}
 .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}.metric{background:#071329;border:1px solid var(--line);border-radius:12px;padding:16px}.metric strong{display:block;font-size:24px;color:var(--cyan)}.metric small{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+.market-promise{margin:12px 0;padding:13px 16px;border:1px solid #267b68;border-radius:12px;background:#0c2b2c;color:#baffdf;font-weight:800;text-align:center;letter-spacing:.5px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.market-product-card{overflow:hidden;padding:0;background:linear-gradient(145deg,#13264a,#0b1730);border:1px solid var(--line);border-radius:15px}
+.market-product-image{height:210px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.market-product-image img{width:100%;height:100%;object-fit:contain;display:block}
+.market-product-content{padding:14px}
+.market-product-content h3{font-size:17px;margin:2px 0 5px}
+.market-price{font-size:19px;font-weight:800;color:#6fe9ff}
+.market-meta{font-size:13px;color:var(--muted);margin:5px 0}
+.market-order,.market-admin{margin-top:18px}
+.market-order .field input,.market-order .field textarea,.market-admin .field input,.market-admin .field textarea{width:100%;padding:12px;border:1px solid #38527e;border-radius:8px;background:#071329;color:white;font-size:15px}
+.market-admin .field input[type=file]{background:#102345}
+.market-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.market-thumbs img{width:76px;height:76px;object-fit:contain;background:white;border-radius:8px}
+.market-admin-list{display:grid;gap:8px;margin-top:12px}
+.market-admin-row{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:10px}
+.market-admin-row img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:7px}
+.market-admin-row .market-admin-info{flex:1;min-width:0}
+.market-admin-row button{padding:7px 10px;margin:2px}
+@media(max-width:700px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market-product-image{height:155px}.market-product-content{padding:10px}.market-product-content h3{font-size:14px}.market-price{font-size:16px}.market-admin-row{flex-wrap:wrap}}
+@media(max-width:420px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-product-image{height:130px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}\n@media(max-width:600px){.balance-under-actions{margin-top:7px;padding:7px 14px}.action-tile{min-height:68px;padding:8px 5px;gap:6px}.action-tile strong{font-size:12px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.service-card{height:105px;padding:8px 3px}.service-icon{width:42px;height:42px;font-size:22px}.service-card h3{font-size:clamp(7px,2.15vw,10px);letter-spacing:-.45px}.links{gap:10px}.hero{padding:50px 0}nav{padding:12px 0}}
 </style>
 </head>
@@ -41,7 +62,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <a class="card service-card" href="#buy-services" data-request-service="Online Registration"><span class="service-icon">▧</span><h3 title="Online Registration">Register</h3><p>Online registration support</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="#buy-services" data-request-service="Credit Converting"><span class="service-icon">↔</span><h3 title="Credit Converting">Credit Conv.</h3><p>Convert eligible airtime credit</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="#buy-services" data-request-service="TV Subscription"><span class="service-icon">▤</span><h3>TV</h3><p>Television subscription services</p><span class="service-action">Order / Enquire →</span></a>
-<a class="card service-card" href="#buy-services" data-request-service="E-Marketing"><span class="service-icon">✦</span><h3 title="E-Marketing">E-Marketing Shop</h3><p>Shop products with WhatsApp order support</p><span class="service-action">Shop Now →</span><span class="service-action" style="color:#8fffd0">FREE DELIVERY ACROSS NIGERIA</span></a>
+<a class="card service-card" href="#emarketplace"><span class="service-icon">✦</span><h3 title="E-Marketing">E-Marketing Shop</h3><p>Shop products with WhatsApp order support</p><span class="service-action">Shop Now →</span><span class="service-action" style="color:#8fffd0">FREE DELIVERY ACROSS NIGERIA</span></a>
 
 </div>
 <div class="panel" style="margin-top:18px" id="esim-networks">
@@ -66,6 +87,47 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
     <a class="card service-card" href="#buy-services" data-buy-service="ratel"><span class="service-icon">₦</span><h3>Ratel Airtime</h3></a>
   </div>
 </div>
+</div></section>
+
+<section id="emarketplace">
+<div class="wrap">
+ <div class="heading"><small>JIBIA GLOBAL MARKETPLACE</small><h2>E-Marketing Shop</h2><p>Browse genuine products, view photos and product details, then contact JIBIA directly on WhatsApp to confirm your order.</p></div>
+ <div class="market-promise">🚚 FREE DELIVERY ACROSS NIGERIA</div>
+ <div id="marketProducts" class="market-grid"><div class="panel">Loading available products...</div></div>
+ <div id="marketOrderPanel" class="panel market-order hidden">
+  <div class="tag">ORDER DETAILS</div><h3 id="marketOrderTitle">Your selected product</h3><p id="marketOrderPrice" class="muted"></p>
+  <form id="marketOrderForm">
+   <label class="field"><span>Full name</span><input id="marketBuyerName" required maxlength="120" autocomplete="name" placeholder="Your full name"></label>
+   <label class="field"><span>WhatsApp / Phone number</span><input id="marketBuyerPhone" required inputmode="tel" maxlength="15" placeholder="08012345678"></label>
+   <label class="field"><span>Delivery address in Nigeria</span><textarea id="marketBuyerAddress" required rows="2" maxlength="500" placeholder="State, LGA, town, street and nearest landmark"></textarea></label>
+   <label class="field"><span>Quantity</span><input id="marketBuyerQuantity" type="number" min="1" max="100" value="1" required></label>
+   <label class="field"><span>Preferred colour / size (if applicable)</span><input id="marketBuyerVariant" maxlength="160" placeholder="Choose from the available original colours / sizes"></label>
+   <label class="field"><span>Additional note (optional)</span><textarea id="marketBuyerNote" rows="2" maxlength="500" placeholder="Any other request"></textarea></label>
+   <button type="submit">Continue to JIBIA WhatsApp</button> <button type="button" class="btn2" id="marketOrderCancel">Cancel</button>
+  </form>
+  <p class="muted">Delivery is advertised as FREE across Nigeria. JIBIA will confirm product availability and delivery details with you on WhatsApp.</p>
+ </div>
+ <div id="marketAdminPanel" class="panel market-admin hidden">
+  <div class="tag">OWNER CONTROL PANEL</div><h3>Manage E-Marketing Products</h3>
+  <p class="muted">This control panel is restricted to the JIBIA owner account. Upload real product photos so customers can see the original colours. Images are not edited or colour-filtered.</p>
+  <form id="marketProductForm">
+   <input type="hidden" id="marketProductId">
+   <label class="field"><span>Product name</span><input id="marketProductName" required maxlength="180" placeholder="e.g. Men's Sneakers"></label>
+   <label class="field"><span>Category</span><input id="marketProductCategory" required maxlength="80" placeholder="Fashion, Electronics, Home items..."></label>
+   <label class="field"><span>Price (₦)</span><input id="marketProductPrice" type="number" required min="0" step="0.01" placeholder="25000"></label>
+   <label class="field"><span>Product quality / condition</span><input id="marketProductQuality" required maxlength="160" placeholder="Original, brand new, grade, material..."></label>
+   <label class="field"><span>Original colour</span><input id="marketProductColor" maxlength="120" placeholder="Black, white, navy blue..."></label>
+   <label class="field"><span>Size / Model</span><input id="marketProductSize" maxlength="160" placeholder="Sizes, model number or dimensions"></label>
+   <label class="field"><span>Available quantity (stock)</span><input id="marketProductStock" type="number" required min="0" step="1" value="1"></label>
+   <label class="field"><span>Full product description</span><textarea id="marketProductDescription" rows="4" maxlength="2000" placeholder="Describe the product, features and what comes with it"></textarea></label>
+   <label class="field"><span>Product photos (up to 5 images, JPG / PNG / WEBP, max 8MB each)</span><input id="marketProductPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+   <div id="marketExistingPhotos" class="market-thumbs"></div>
+   <div class="market-promise">FREE DELIVERY ACROSS NIGERIA</div>
+   <button id="marketProductSave" type="submit">Save Product</button> <button id="marketProductReset" type="button" class="btn2">Clear Form</button>
+  </form>
+  <div id="marketAdminMessage" class="notice" aria-live="polite"></div>
+  <h3>Your Products</h3><div id="marketAdminProducts" class="market-admin-list"></div>
+ </div>
 </div></section>
 
 <section id="buy-services"><div class="wrap"><div class="heading"><small>INSTANT SERVICE CENTRE</small><h2>Buy or Request a Service</h2><p>Choose a service below. Data, Airtime, Smile, Alpha, Kirani and Ratel orders use your JIBIA wallet. Other services are recorded as requests in your account.</p></div>
@@ -281,6 +343,100 @@ async function handlePaymentReturn(){
   note.className='notice success';note.textContent='Payment confirmed. Your wallet has been updated.';
   await showSession(session);
 }
+
+const MARKET_OWNER_ID='7c13118c-49a1-4373-bff7-bc30f0237379';
+let marketProductsCache=[];
+let marketSelectedProduct=null;
+let marketEditingImages=[];
+function marketNote(text,type='notice'){const n=$('marketAdminMessage');if(n){n.className='notice '+type;n.textContent=text}}
+function marketMoney(value){return '₦'+Number(value||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function marketPhotoPath(url){const marker='/product-images/';const i=String(url||'').indexOf(marker);return i<0?null:decodeURIComponent(String(url).slice(i+marker.length).split('?')[0])}
+function renderMarketProducts(){
+ const root=$('marketProducts');
+ if(!marketProductsCache.length){root.innerHTML='<div class="panel">No products have been added yet. Please check again later.</div>';return}
+ root.innerHTML=marketProductsCache.map(p=>{
+  const image=(p.image_urls||[])[0];
+  const photo=image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(p.name)+'" loading="lazy">':'<div class="muted">Photo coming soon</div>';
+  return '<article class="market-product-card"><div class="market-product-image">'+photo+'</div><div class="market-product-content"><h3>'+escapeHtml(p.name)+'</h3><div class="market-price">'+marketMoney(p.price)+'</div><div class="market-meta">Category: '+escapeHtml(p.category||'General')+'</div><div class="market-meta">Quality: '+escapeHtml(p.quality||'Please enquire')+'</div><div class="market-meta">Original colour: '+escapeHtml(p.color||'Confirm on WhatsApp')+'</div><div class="market-meta">Size / Model: '+escapeHtml(p.size_model||'Please enquire')+'</div><p>'+escapeHtml(p.description||'')+'</p><div class="market-meta">'+(Number(p.stock)>0?'Available: '+Number(p.stock):'Currently out of stock')+'</div><button type="button" '+(Number(p.stock)<=0?'disabled':'')+' data-market-order="'+p.id+'">Order via WhatsApp</button></div></article>';
+ }).join('');
+ root.querySelectorAll('[data-market-order]').forEach(b=>b.addEventListener('click',()=>openMarketOrder(b.dataset.marketOrder)));
+}
+async function loadMarketProducts(){
+ const {data,error}=await supabase.from('emarket_products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+ if(error){$('marketProducts').innerHTML='<div class="panel">Could not load products right now. Please refresh the page.</div>';return}
+ marketProductsCache=data||[];renderMarketProducts();
+}
+function openMarketOrder(id){
+ marketSelectedProduct=marketProductsCache.find(p=>p.id===id);if(!marketSelectedProduct)return;
+ $('marketOrderTitle').textContent=marketSelectedProduct.name;
+ $('marketOrderPrice').textContent=marketMoney(marketSelectedProduct.price)+' · FREE DELIVERY ACROSS NIGERIA';
+ $('marketOrderPanel').classList.remove('hidden');$('marketBuyerQuantity').value='1';$('marketOrderPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('marketOrderCancel').addEventListener('click',()=>{$('marketOrderPanel').classList.add('hidden');marketSelectedProduct=null});
+$('marketOrderForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!marketSelectedProduct)return;
+ const qty=Number($('marketBuyerQuantity').value);if(!Number.isInteger(qty)||qty<1||qty>Number(marketSelectedProduct.stock)){alert('Please enter a quantity available in stock.');return}
+ const buyer=$('marketBuyerName').value.trim(),phone=$('marketBuyerPhone').value.trim(),address=$('marketBuyerAddress').value.trim();
+ if(!buyer||!/^0[0-9]{10}$/.test(phone)||!address){alert('Enter your full name, valid 11-digit phone number and full delivery address.');return}
+ const lines=['JIBIA GLOBAL NETWORK — E-MARKETING ORDER','','Product: '+marketSelectedProduct.name,'Price: '+marketMoney(marketSelectedProduct.price),'Quantity: '+qty,'Estimated product total: '+marketMoney(Number(marketSelectedProduct.price)*qty),'Quality: '+(marketSelectedProduct.quality||'Confirm'),'Original colour: '+( $('marketBuyerVariant').value.trim()||marketSelectedProduct.color||'Confirm available colour'),'Size / Model: '+(marketSelectedProduct.size_model||'Confirm'),'Customer: '+buyer,'Phone: '+phone,'Delivery address: '+address,'Note: '+($('marketBuyerNote').value.trim()||'None'),'Delivery: FREE DELIVERY ACROSS NIGERIA','','Please confirm actual product photos, original colour, quality, availability and delivery arrangements.'].join('\n');
+ window.location.assign('https://wa.me/2347047673048?text='+encodeURIComponent(lines));
+});
+function marketResetForm(){
+ $('marketProductForm').reset();$('marketProductId').value='';$('marketProductStock').value='1';marketEditingImages=[];$('marketExistingPhotos').innerHTML='';$('marketProductSave').textContent='Save Product';marketNote('');
+}
+$('marketProductReset').addEventListener('click',marketResetForm);
+function marketShowExistingPhotos(){
+ $('marketExistingPhotos').innerHTML=marketEditingImages.map(u=>'<img src="'+escapeHtml(u)+'" alt="Existing product photo">').join('');
+}
+function marketEditProduct(id){
+ const p=marketProductsCache.find(x=>x.id===id);if(!p)return;
+ $('marketProductId').value=p.id;$('marketProductName').value=p.name;$('marketProductCategory').value=p.category||'General';$('marketProductPrice').value=p.price;$('marketProductQuality').value=p.quality||'';$('marketProductColor').value=p.color||'';$('marketProductSize').value=p.size_model||'';$('marketProductStock').value=p.stock;$('marketProductDescription').value=p.description||'';marketEditingImages=[...(p.image_urls||[])];marketShowExistingPhotos();$('marketProductSave').textContent='Update Product';$('marketAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function marketDeleteProduct(id){
+ if(!confirm('Delete this product from the JIBIA shop?'))return;
+ const p=marketProductsCache.find(x=>x.id===id);if(!p)return;
+ const {error}=await supabase.from('emarket_products').delete().eq('id',id);
+ if(error){marketNote(error.message,'error');return}
+ const paths=(p.image_urls||[]).map(marketPhotoPath).filter(Boolean);
+ if(paths.length)await supabase.storage.from('product-images').remove(paths);
+ marketNote('Product deleted.','success');await loadMarketProducts();await loadMarketAdminProducts();
+}
+async function loadMarketAdminProducts(){
+ const {data,error}=await supabase.from('emarket_products').select('*').order('created_at',{ascending:false});
+ if(error){$('marketAdminProducts').textContent=error.message;return}
+ $('marketAdminProducts').innerHTML=(data||[]).map(p=>'<div class="market-admin-row">'+((p.image_urls||[])[0]?'<img src="'+escapeHtml(p.image_urls[0])+'" alt="">':'')+'<div class="market-admin-info"><strong>'+escapeHtml(p.name)+'</strong><div class="muted">'+marketMoney(p.price)+' · Stock: '+p.stock+'</div></div><button type="button" data-market-edit="'+p.id+'">Edit</button><button type="button" class="btn2" data-market-delete="'+p.id+'">Delete</button></div>').join('')||'<p class="muted">No products added yet.</p>';
+ $('marketAdminProducts').querySelectorAll('[data-market-edit]').forEach(b=>b.addEventListener('click',()=>marketEditProduct(b.dataset.marketEdit)));
+ $('marketAdminProducts').querySelectorAll('[data-market-delete]').forEach(b=>b.addEventListener('click',()=>marketDeleteProduct(b.dataset.marketDelete)));
+}
+$('marketProductForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('marketProductSave'),files=[...$('marketProductPhotos').files],id=$('marketProductId').value;
+ if(files.length+marketEditingImages.length>5){marketNote('A product can have up to 5 photos. Remove some existing photos or choose fewer new photos.','error');return}
+ if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){marketNote('Use JPG, PNG or WEBP photos, each no larger than 8 MB.','error');return}
+ const {data:{session}}=await supabase.auth.getSession();if(!session||session.user.id!==MARKET_OWNER_ID){marketNote('Only the JIBIA owner account can manage products.','error');return}
+ button.disabled=true;button.textContent='Saving product...';marketNote('Uploading product photos and saving details...');
+ try{
+  const imageUrls=[...marketEditingImages];
+  for(const file of files){
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const path='catalog/'+crypto.randomUUID()+'.'+ext;
+   const {error:uploadError}=await supabase.storage.from('product-images').upload(path,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   imageUrls.push(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+  }
+  const record={name:$('marketProductName').value.trim(),category:$('marketProductCategory').value.trim(),price:Number($('marketProductPrice').value),quality:$('marketProductQuality').value.trim(),color:$('marketProductColor').value.trim(),size_model:$('marketProductSize').value.trim(),stock:Number($('marketProductStock').value),description:$('marketProductDescription').value.trim(),image_urls:imageUrls,is_active:true,updated_at:new Date().toISOString()};
+  if(id){const {error}=await supabase.from('emarket_products').update(record).eq('id',id);if(error)throw error}
+  else{const {error}=await supabase.from('emarket_products').insert(record);if(error)throw error}
+  marketNote('Product saved successfully. It is now listed in the E-Marketing shop.','success');marketResetForm();await loadMarketProducts();await loadMarketAdminProducts();
+ }catch(err){marketNote(err.message||'Could not save product. Please try again.','error')}
+ finally{button.disabled=false;button.textContent='Save Product'}
+});
+async function initMarket(){
+ await loadMarketProducts();
+ const {data:{session}}=await supabase.auth.getSession();
+ if(session&&session.user.id===MARKET_OWNER_ID){$('marketAdminPanel').classList.remove('hidden');await loadMarketAdminProducts()}
+}
+await initMarket();
+
 supabase.auth.onAuthStateChange((_event,session)=>{if(session)showSession(session)});
 const {data:{session}}=await supabase.auth.getSession();if(session)await showSession(session);
 </script>
