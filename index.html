@@ -72,10 +72,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="panel">
 <form id="unifiedPurchaseForm">
 <div class="tag" id="purchaseServiceTag">SELECTED SERVICE</div><h3 id="purchaseServiceTitle">Data Bundle Purchase</h3><p class="muted" id="purchaseServiceDescription">Choose a network and data plan.</p>
-<label class="field hidden"><span>Choose service</span><select id="purchaseService" required>
-<option value="data">Data Bundle</option><option value="airtime">Regular Airtime</option><option value="smile">Smile Voice / Smile Plan</option><option value="alpha">Alpha Caller</option><option value="kirani">Kirani Voice Minutes</option><option value="ratel">Ratel Credit</option>
-<option value="request:E-Sim">E-Sim Request</option><option value="request:Credit">Credit Services</option><option value="request:Cable">Cable TV</option><option value="request:NIN Modifications">NIN Modifications</option><option value="request:BVN">BVN Services</option><option value="request:WAEC E-Pins">WAEC E-Pins</option><option value="request:NECO E-Pins">NECO E-Pins</option><option value="request:Online Registration">Online Registration</option><option value="request:Credit Converting">Credit Converting</option><option value="request:TV Subscription">TV Subscription</option><option value="request:E-Marketing">E-Marketing</option>
-</select></label>
+<input type="hidden" id="purchaseService" value="data">
 <div id="purchaseNetworkWrap" class="field hidden"><label for="purchaseNetwork">Network</label><select id="purchaseNetwork"><option value="">Choose network</option></select></div>
 <div id="purchasePhoneWrap" class="field"><label for="purchasePhone">Recipient phone number</label><input id="purchasePhone" inputmode="numeric" maxlength="11" placeholder="08012345678"></div>
 <div id="purchasePlanWrap" class="field hidden"><label for="purchasePlan">Available plan</label><select id="purchasePlan" disabled><option value="">Choose a service first</option></select></div>
