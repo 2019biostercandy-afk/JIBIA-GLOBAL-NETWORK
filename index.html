@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <a class="card service-card" href="#buy-services" data-request-service="Online Registration"><span class="service-icon">▧</span><h3 title="Online Registration">Register</h3><p>Online registration support</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="#buy-services" data-request-service="Credit Converting"><span class="service-icon">↔</span><h3 title="Credit Converting">Credit Conv.</h3><p>Convert eligible airtime credit</p><span class="service-action">Order / Enquire →</span></a>
 <a class="card service-card" href="#buy-services" data-request-service="TV Subscription"><span class="service-icon">▤</span><h3>TV</h3><p>Television subscription services</p><span class="service-action">Order / Enquire →</span></a>
-<a class="card service-card" href="#buy-services" data-request-service="E-Marketing"><span class="service-icon">✦</span><h3 title="E-Marketing">Marketing</h3><p>Digital marketing support</p><span class="service-action">Order / Enquire →</span></a>
+<a class="card service-card" href="#buy-services" data-request-service="E-Marketing"><span class="service-icon">✦</span><h3 title="E-Marketing">E-Marketing Shop</h3><p>Shop products with WhatsApp order support</p><span class="service-action">Shop Now →</span><span class="service-action" style="color:#8fffd0">FREE DELIVERY ACROSS NIGERIA</span></a>
 
 </div>
 <div class="panel" style="margin-top:18px" id="esim-networks">
@@ -78,8 +78,10 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div id="purchasePlanWrap" class="field hidden"><label for="purchasePlan">Available plan</label><select id="purchasePlan" disabled><option value="">Choose a service first</option></select></div>
 <div id="purchaseAmountWrap" class="field hidden"><label for="purchaseAmount">Amount (₦50 – ₦100,000)</label><input id="purchaseAmount" type="number" min="50" max="100000" step="1" inputmode="numeric" placeholder="500"></div>
 <div id="purchaseMinutesWrap" class="field hidden"><label for="purchaseMinutes">Kirani minutes (₦15 per minute)</label><input id="purchaseMinutes" type="number" min="1" max="5000" step="1" placeholder="10"></div>
-<div id="purchaseOtherWrap" class="field hidden"><label for="purchaseOtherDetails">What do you need?</label><input id="purchaseOtherDetails" maxlength="500" placeholder="Enter the service details"></div>
-<div id="purchaseNoteWrap" class="field hidden"><label for="purchaseNote">Additional note (optional)</label><textarea id="purchaseNote" rows="3" maxlength="1000" placeholder="Add any information needed to process your request"></textarea></div>
+<div id="purchaseOtherWrap" class="field hidden"><label for="purchaseOtherDetails">What product do you want?</label><input id="purchaseOtherDetails" maxlength="500" placeholder="Enter product name, type, colour or model"></div>
+<div id="marketingNameWrap" class="field hidden"><label for="marketingCustomerName">Your full name</label><input id="marketingCustomerName" maxlength="120" autocomplete="name" placeholder="Enter your full name"></div>
+<div id="marketingAddressWrap" class="field hidden"><label for="marketingDeliveryAddress">Delivery address (Nigeria)</label><textarea id="marketingDeliveryAddress" rows="2" maxlength="500" placeholder="State, LGA, town, street and nearest landmark"></textarea></div>
+<div id="purchaseNoteWrap" class="field hidden"><label for="purchaseNote">Additional note (optional)</label><textarea id="purchaseNote" rows="3" maxlength="1000" placeholder="Add product size, quantity, preferred colour or other details"></textarea></div>
 <div id="purchaseInfo" class="notice">Choose a service to continue.</div>
 <button id="purchaseSubmitButton" type="submit">Continue</button>
 </form>
@@ -190,14 +192,14 @@ function configurePurchaseForm(){
  const info=serviceNames[service]||[service.toUpperCase(),'Request '+service,'Submit a request for this service only.'];
  $('purchaseServiceTag').textContent=info[0];$('purchaseServiceTitle').textContent=info[1];$('purchaseServiceDescription').textContent=info[2];
  $('purchaseService').value=value;
- const network=['data','airtime'].includes(service), plans=['data','smile','alpha'].includes(service), amount=['airtime','ratel'].includes(service), minutes=service==='kirani';
- setFieldVisible('purchaseNetworkWrap',network);setFieldVisible('purchasePhoneWrap',true);setFieldVisible('purchasePlanWrap',plans);setFieldVisible('purchaseAmountWrap',amount);setFieldVisible('purchaseMinutesWrap',minutes);setFieldVisible('purchaseOtherWrap',isRequest);setFieldVisible('purchaseNoteWrap',isRequest);
+ const network=['data','airtime'].includes(service), plans=['data','smile','alpha'].includes(service), amount=['airtime','ratel'].includes(service), minutes=service==='kirani', marketing=isRequest&&service==='E-Marketing';
+ setFieldVisible('purchaseNetworkWrap',network);setFieldVisible('purchasePhoneWrap',true);setFieldVisible('purchasePlanWrap',plans);setFieldVisible('purchaseAmountWrap',amount);setFieldVisible('purchaseMinutesWrap',minutes);setFieldVisible('purchaseOtherWrap',isRequest);setFieldVisible('purchaseNoteWrap',isRequest);setFieldVisible('marketingNameWrap',marketing);setFieldVisible('marketingAddressWrap',marketing);$('marketingCustomerName').required=marketing;$('marketingDeliveryAddress').required=marketing;$('purchaseOtherDetails').placeholder=marketing?'Enter the product name, quantity, size, model or colour':'Enter the service details';
  $('purchasePhone').required=!isRequest;$('purchaseOtherDetails').required=isRequest;$('purchasePhone').pattern=service==='ratel'?'020[0-9]{8}':(isRequest?'':'0[0-9]{10}');$('purchasePhone').placeholder=service==='ratel'?'02012345678':'08012345678';$('purchasePhone').maxLength=11;
  $('purchaseAmount').required=amount;$('purchaseMinutes').required=minutes;$('purchasePlan').required=plans;$('purchaseNetwork').required=network;
  if(network){const options=service==='data'?dataNetworks:airtimeNetworks;$('purchaseNetwork').innerHTML='<option value="">Choose network</option>'+options.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');}
  $('purchasePlan').innerHTML='<option value="">'+(plans?'Choose a network first':'Choose a plan')+'</option>';$('purchasePlan').disabled=true;currentPlans=[];
- $('purchaseInfo').textContent=isRequest?'This request will be saved to your member dashboard. No wallet charge is made when you submit the request.':service==='smile'?'Choose a Smile plan. Webplug applies a 5% discount to the wallet debit.':service==='kirani'?'Kirani voice minutes cost ₦15 per minute.':service==='ratel'?'Ratel numbers must start with 020.': 'Choose the required details. Your wallet will be checked before the order is sent.';
- $('purchaseSubmitButton').textContent=isRequest?'Submit Service Request':service==='data'?'Buy Data':service==='airtime'?'Buy Airtime':service==='smile'?'Buy Smile Plan':service==='alpha'?'Buy Alpha Plan':service==='kirani'?'Buy Kirani Minutes':'Buy Ratel Credit';
+ $('purchaseInfo').textContent=marketing?'FREE DELIVERY ACROSS NIGERIA. Submit your product request and continue directly to JIBIA WhatsApp to confirm the item, original colour, quality, price and delivery.':isRequest?'This request will be saved to your member dashboard. No wallet charge is made when you submit the request.':service==='smile'?'Choose a Smile plan. Webplug applies a 5% discount to the wallet debit.':service==='kirani'?'Kirani voice minutes cost ₦15 per minute.':service==='ratel'?'Ratel numbers must start with 020.': 'Choose the required details. Your wallet will be checked before the order is sent.';
+ $('purchaseSubmitButton').textContent=marketing?'Continue to WhatsApp':isRequest?'Submit Service Request':service==='data'?'Buy Data':service==='airtime'?'Buy Airtime':service==='smile'?'Buy Smile Plan':service==='alpha'?'Buy Alpha Plan':service==='kirani'?'Buy Kirani Minutes':'Buy Ratel Credit';
 
 }
 async function loadPurchasePlans(){
@@ -226,6 +228,13 @@ $('unifiedPurchaseForm').addEventListener('submit',async e=>{
  e.preventDefault();const value=$('purchaseService').value,isRequest=value.startsWith('request:'),service=isRequest?value.slice(8):value;
  const phone=$('purchasePhone').value.trim(),button=$('purchaseSubmitButton');
  const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(isRequest&&service==='E-Marketing'){
+  const customerName=$('marketingCustomerName').value.trim(),address=$('marketingDeliveryAddress').value.trim(),product=$('purchaseOtherDetails').value.trim(),note=$('purchaseNote').value.trim();
+  if(!customerName||!/^0[0-9]{10}$/.test(phone)||!address||!product){purchaseNotice('Please enter your full name, valid 11-digit phone number, product and complete Nigerian delivery address.','error');return}
+  const message='JIBIA GLOBAL NETWORK — E-MARKETING ORDER%0A%0ACustomer: '+customerName+'%0APhone: '+phone+'%0AProduct: '+product+'%0ADelivery address: '+address+'%0ANote: '+(note||'None')+'%0ADelivery: FREE DELIVERY ACROSS NIGERIA%0A%0APlease confirm product photos, original colour, quality, availability and final order details.';
+  const url='https://wa.me/2347047673048?text='+encodeURIComponent(message);
+  window.open(url,'_blank','noopener');purchaseNotice('Your order details are ready. WhatsApp is opening so you can send the request to JIBIA and confirm the product.','success');return;
+ }
  if(sessionError||!session){purchaseNotice('Please log in before continuing.','error');$('account').scrollIntoView({behavior:'smooth'});return}
  if(isRequest){
   button.disabled=true;button.textContent='Saving request...';
